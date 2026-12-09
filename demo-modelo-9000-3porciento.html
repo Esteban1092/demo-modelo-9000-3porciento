@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Demo — Modelo $9,000 + 3% · Plataforma digital de transporte hotelero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1e26;
+    --bg2:#0f2f3a;
+    --ink:#f2f7f7;
+    --muted:#b8cdd2;
+    --line:rgba(255,255,255,.18);
+    --glass:rgba(255,255,255,.09);
+    --glass2:rgba(255,255,255,.13);
+    --accent:#c9a86a;
+    --accent2:#2dd4bf;
+    --accent-ink:#0b1e26;
+    --card-shadow:0 20px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25);
+    --radius:22px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#e8efef;
+      --bg2:#d7e6e4;
+      --ink:#0f2a33;
+      --muted:#47626a;
+      --line:rgba(15,42,51,.14);
+      --glass:rgba(255,255,255,.55);
+      --glass2:rgba(255,255,255,.72);
+      --card-shadow:0 20px 45px rgba(15,42,51,.12), inset 0 1px 0 rgba(255,255,255,.9);
+      --accent-ink:#fff;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Plus Jakarta Sans", system-ui, sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 500px at 15% -5%, rgba(45,212,191,.28), transparent 60%),
+      radial-gradient(800px 500px at 95% 10%, rgba(201,168,106,.28), transparent 55%),
+      linear-gradient(160deg, var(--bg) 0%, var(--bg2) 55%, var(--bg) 100%);
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse at top, black 30%, transparent 75%);
+  }
+  @media (prefers-color-scheme: light){ body::before{ background-image:linear-gradient(rgba(15,42,51,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(15,42,51,.05) 1px, transparent 1px);} }
+  a{color:inherit}
+  button, input, select{font:inherit}
+  button, [role="button"], select, input:not([type="checkbox"],[type="radio"]){min-height:44px}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px 56px; position:relative}
+  /* Top bar */
+  .topbar{display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding:18px 0 8px}
+  .brandline{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+  .mark{width:44px;height:44px;border-radius:12px; display:grid; place-items:center; font-family:"DM Serif Display", serif; font-size:22px; background:var(--accent); color:#10222a; letter-spacing:.02em; box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  .brandline strong{display:block; font-size:13px; letter-spacing:.14em; text-transform:uppercase}
+  .brandline span{display:block; font-size:13px; color:var(--muted); margin-top:2px}
+  .pill{display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border-radius:999px; border:1px solid var(--line); background:var(--glass); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); font-size:13px; font-weight:700}
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--accent2); display:inline-block; box-shadow:0 0 0 4px rgba(45,212,191,.18)}
+  nav.quick{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+  nav.quick a{text-decoration:none; font-size:13.5px; font-weight:600; padding:10px 14px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.06); backdrop-filter:blur(10px)}
+  nav.quick a:hover{background:var(--glass2)}
+  /* Hero */
+  .hero{padding:28px 0 8px; display:grid; grid-template-columns:1.25fr .75fr; gap:20px; align-items:stretch}
+  @media(max-width:860px){.hero{grid-template-columns:1fr}}
+  .glass{
+    background:linear-gradient(145deg, var(--glass2), var(--glass));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--card-shadow);
+    backdrop-filter:blur(18px) saturate(150%);
+    -webkit-backdrop-filter:blur(18px) saturate(150%);
+  }
+  .hero-main{padding:30px 28px 26px}
+  .eyebrow{font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:800; color:var(--accent); margin:0 0 12px}
+  @media (prefers-color-scheme: light){ .eyebrow{color:#8a6d2b} }
+  h1{font-family:"DM Serif Display", serif; font-weight:400; font-size:clamp(38px,6vw,62px); line-height:.98; margin:0; letter-spacing:-.01em}
+  h1 em{font-style:italic; color:var(--accent)}
+  .hero-main p.lead{font-size:17px; line-height:1.6; color:var(--muted); margin:16px 0 0; max-width:56ch}
+  .hero-main p.lead strong{color:var(--ink)}
+  .hero-stats{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:22px}
+  .stat{padding:16px; border-radius:16px; border:1px solid var(--line); background:rgba(0,0,0,.12)}
+  @media (prefers-color-scheme: light){ .stat{background:rgba(255,255,255,.5)} }
+  .stat b{font-size:28px; display:block; line-height:1}
+  .stat span{font-size:13px; color:var(--muted); line-height:1.45; display:block; margin-top:6px}
+  .hero-side{padding:24px; display:flex; flex-direction:column}
+  .hero-side h2{font-size:15px; margin:0 0 6px; letter-spacing:.08em; text-transform:uppercase}
+  .hero-side p{color:var(--muted); font-size:14.5px; line-height:1.6; margin:0}
+  .checklist{list-style:none; padding:0; margin:18px 0 0; display:grid; gap:10px}
+  .checklist li{display:flex; gap:10px; align-items:flex-start; font-size:14.5px; line-height:1.5; padding:12px 12px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.05)}
+  .check{flex:0 0 22px; width:22px; height:22px; border-radius:50%; background:var(--accent2); color:#062a26; display:grid; place-items:center; font-weight:800; font-size:13px; margin-top:1px}
+  .hotel-tag{margin-top:auto; padding-top:18px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); margin-top:18px; padding-top:16px; line-height:1.6}
+  .hotel-tag strong{color:var(--ink); font-size:14px}
+  /* Sections */
+  section{margin-top:22px}
+  .section-head{display:flex; flex-wrap:wrap; gap:10px; align-items:end; justify-content:space-between; margin:28px 2px 14px}
+  .section-head h2{font-family:"DM Serif Display", serif; font-weight:400; font-size:clamp(28px,4vw,38px); margin:0; line-height:1.05}
+  .section-head p{margin:6px 0 0; color:var(--muted); font-size:15px; line-height:1.6; max-width:62ch}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  @media(max-width:860px){.grid2{grid-template-columns:1fr}}
+  .calc{padding:24px}
+  .calc h3{margin:0; font-size:18px}
+  .calc .sub{color:var(--muted); font-size:14px; line-height:1.6; margin:6px 0 0}
+  .field{margin-top:18px}
+  .field label{display:flex; justify-content:space-between; gap:12px; font-size:13px; font-weight:700; letter-spacing:.02em; margin-bottom:8px}
+  .field label output{font-weight:800; color:var(--accent)}
+  @media (prefers-color-scheme: light){ .field label output{color:#7a5f1d} }
+  .input-row{display:flex; gap:10px; align-items:stretch}
+  .input-row .prefix{flex:0 0 auto; display:flex; align-items:center; padding:0 4px 0 2px; font-weight:700; color:var(--muted)}
+  input[type="number"]{
+    width:100%; border-radius:14px; border:1px solid var(--line); background:rgba(0,0,0,.18); color:var(--ink);
+    padding:12px 14px; font-size:17px; font-weight:700; outline:none;
+  }
+  @media (prefers-color-scheme: light){ input[type="number"]{background:rgba(255,255,255,.75)} }
+  input[type="number"]:focus{border-color:var(--accent2); box-shadow:0 0 0 3px rgba(45,212,191,.18)}
+  input[type="range"]{width:100%; accent-color:var(--accent2); min-height:36px; cursor:pointer}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .chip{
+    border:1px solid var(--line); background:rgba(255,255,255,.07); color:var(--ink);
+    padding:9px 13px; border-radius:999px; font-size:13.5px; font-weight:700; cursor:pointer; min-height:40px;
+  }
+  .chip:hover, .chip.active{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+  .result{
+    margin-top:20px; border-radius:18px; padding:18px; border:1px solid var(--line);
+    background:linear-gradient(135deg, rgba(201,168,106,.18), rgba(45,212,191,.12));
+  }
+  .result .label{font-size:12px; letter-spacing:.13em; text-transform:uppercase; font-weight:800; opacity:.85}
+  .result .big{font-family:"DM Serif Display", serif; font-size:clamp(36px,5vw,50px); line-height:1; margin:8px 0 4px}
+  .result .detail{font-size:14px; line-height:1.6; color:var(--muted)}
+  .result .detail strong{color:var(--ink)}
+  .breakdown{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:14px}
+  @media(max-width:560px){.breakdown{grid-template-columns:1fr}}
+  .breakdown div{padding:12px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.05)}
+  .breakdown b{display:block; font-size:16px; margin-top:4px}
+  .breakdown span{font-size:12px; letter-spacing:.06em; text-transform:uppercase; font-weight:700; color:var(--muted)}
+  .formula{margin-top:14px; font-size:13.5px; line-height:1.6; color:var(--muted); padding:12px 14px; border-radius:12px; border:1px dashed var(--line)}
+  .formula code{color:var(--ink); font-weight:700; font-family:inherit}
+  /* Tables as cards */
+  .table-card{padding:6px; overflow:hidden}
+  .rowline{display:grid; gap:8px; padding:16px 18px; border-radius:16px; align-items:center}
+  .rowline + .rowline{border-top:1px solid var(--line); border-radius:0}
+  .rowline.head{font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:800; color:var(--muted)}
+  .cols-3{grid-template-columns:1.2fr .8fr .8fr}
+  .cols-4{grid-template-columns:1fr .7fr .7fr .7fr}
+  @media(max-width:640px){
+    .rowline.head{display:none}
+    .cols-3,.cols-4{grid-template-columns:1fr 1fr}
+    .rowline{padding:16px}
+  }
+  .rowline strong{font-size:16px}
+  .rowline .muted{color:var(--muted); font-size:14px}
+  .rowline .money{font-weight:800; font-size:16px; text-align:right}
+  @media(max-width:640px){.rowline .money{text-align:left}}
+  .highlight-row{background:rgba(45,212,191,.10)}
+  /* Bars */
+  .bars{display:grid; gap:12px; padding:20px}
+  .bar-row{display:grid; grid-template-columns:110px 1fr 110px; gap:12px; align-items:center; font-size:14px}
+  @media(max-width:560px){.bar-row{grid-template-columns:86px 1fr 92px; font-size:13px}}
+  .bar-track{height:14px; border-radius:999px; background:rgba(255,255,255,.10); overflow:hidden; border:1px solid var(--line)}
+  .bar-fill{height:100%; border-radius:999px; background:linear-gradient(90deg, var(--accent), var(--accent2)); transition:width .45s ease}
+  .note{font-size:13.5px; color:var(--muted); line-height:1.65}
+  .clarify{padding:22px 24px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:18px}
+  @media(max-width:860px){.clarify{grid-template-columns:1fr}}
+  .clarify h3{margin:0 0 6px; font-size:15px}
+  .clarify p{margin:0; color:var(--muted); font-size:14.5px; line-height:1.65}
+  .clarify .num{font-family:"DM Serif Display", serif; font-size:28px; color:var(--accent); line-height:1}
+  footer{margin-top:26px; padding:20px 4px 8px; color:var(--muted); font-size:13.5px; line-height:1.7; display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; border-top:1px solid var(--line)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important; scroll-behavior:auto !important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brandline">
+      <div class="mark" aria-hidden="true">CR</div>
+      <div>
+        <strong>Camino Real Polanco</strong>
+        <span>Plataforma digital de transporte hotelero</span>
+      </div>
+    </div>
+    <div class="pill"><i aria-hidden="true"></i> Demo interactiva · Modelo económico</div>
+  </div>
+
+  <nav class="quick" aria-label="Ir a una sección">
+    <a href="#calculadora-3">Calculadora del 3%</a>
+    <a href="#calculadora-hoteles">Calculadora por hoteles</a>
+    <a href="#costo-conductor">Costo por conductor</a>
+    <a href="#escala">Escala de incorporación</a>
+  </nav>
+
+  <div class="hero">
+    <div class="glass hero-main">
+      <p class="eyebrow">Demo · Sin mensualidad fija · Sin licencia por conductor</p>
+      <h1>$9,000 una vez<br>y <em>3% por servicio</em><br>completado.</h1>
+      <p class="lead">Así funciona el modelo: cada hotel paga <strong>$9,000 MXN una sola vez</strong> por incorporar a <strong>todos sus conductores</strong> — de 50 a 120 — y después la plataforma recibe el <strong>3% de cada servicio completado</strong>. Nada más. En esta demo puedes mover los números y ver el resultado al instante.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>$9,000 MXN</b><span>Por hotel, pago único de incorporación. Cubre a todos los conductores del hotel, no es por conductor.</span></div>
+        <div class="stat"><b>3%</b><span>Por cada servicio completado. Si un servicio es de $2,000, el 3% es $60.</span></div>
+      </div>
+    </div>
+    <aside class="glass hero-side" aria-label="Qué incluye el modelo">
+      <h2>Qué incluye</h2>
+      <p>Lo que el hotel recibe con la incorporación y lo que no paga.</p>
+      <ul class="checklist">
+        <li><span class="check" aria-hidden="true">✓</span><span><strong>Todos los conductores incluidos.</strong> De 50 a 120 conductores por hotel con el mismo pago único.</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span><strong>Sin mensualidad fija.</strong> El ingreso recurrente viene solo del 3% por servicio completado.</span></li>
+        <li><span class="check" aria-hidden="true">✓</span><span><strong>Sin licencia por conductor.</strong> No se cobra por alta individual.</span></li>
+      </ul>
+      <div class="hotel-tag"><strong>Hotel de referencia en esta demo:</strong> Camino Real Polanco. Los ejemplos usan un ticket promedio de $2,000 MXN, el valor de referencia del modelo.</div>
+    </aside>
+  </div>
+
+  <!-- Lo que NO es -->
+  <section aria-label="Aclaraciones del modelo">
+    <div class="glass clarify">
+      <div><div class="num">01</div><h3>No es por conductor</h3><p>Los $9,000 son por hotel completo. Entre más conductores tenga el hotel, menor es el costo por conductor: con 120 conductores baja a $75 por conductor.</p></div>
+      <div><div class="num">02</div><h3>Es una sola vez</h3><p>La incorporación se paga una vez por hotel. No se repite cada mes ni cada año dentro de este modelo.</p></div>
+      <div><div class="num">03</div><h3>El 3% es por servicio</h3><p>Solo se genera cuando un servicio se completa. Sin servicios completados, no hay cobro del 3% en ese periodo.</p></div>
+    </div>
+  </section>
+
+  <!-- CALCULADORAS -->
+  <div class="section-head" id="calculadoras">
+    <div>
+      <h2>Calculadoras de la demo</h2>
+      <p>Escribe tus propios valores. Todo se calcula en vivo, sin botones de envío: cambias un número y el resultado se actualiza.</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <!-- Calc 1: 3% -->
+    <article class="glass calc" id="calculadora-3" aria-labelledby="calc1-title">
+      <h3 id="calc1-title">Calculadora 1 · Ingreso mensual del 3%</h3>
+      <p class="sub">Ingresa el ticket promedio y cuántos servicios se completan al mes en un hotel.</p>
+
+      <div class="field">
+        <label for="ticket">Ticket promedio por servicio <output id="ticketOut">$2,000</output></label>
+        <div class="input-row"><span class="prefix">$</span><input type="number" id="ticket" inputmode="decimal" min="0" step="50" value="2000" aria-describedby="calc1-formula"></div>
+        <input type="range" id="ticketRange" min="500" max="5000" step="50" value="2000" aria-label="Ajustar ticket promedio con control deslizante">
+      </div>
+
+      <div class="field">
+        <label for="servicios">Servicios completados al mes <output id="serviciosOut">300 servicios</output></label>
+        <input type="number" id="servicios" inputmode="numeric" min="0" step="10" value="300">
+        <input type="range" id="serviciosRange" min="0" max="1000" step="10" value="300" aria-label="Ajustar servicios al mes con control deslizante">
+        <div class="chips" role="group" aria-label="Ejemplos rápidos de servicios al mes">
+          <button type="button" class="chip" data-servicios="100">100 al mes</button>
+          <button type="button" class="chip active" data-servicios="300">300 al mes</button>
+          <button type="button" class="chip" data-servicios="500">500 al mes</button>
+          <button type="button" class="chip" data-servicios="1000">1,000 al mes</button>
+        </div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="label">Ingreso mensual del 3% para la plataforma</div>
+        <div class="big" id="ingreso3">$18,000</div>
+        <div class="detail" id="ingreso3Detail">300 servicios × $2,000 = $600,000 de volumen. El 3% de $600,000 es <strong>$18,000 al mes</strong>.</div>
+        <div class="breakdown">
+          <div><span>Por un servicio</span><b id="porServicio">$60</b></div>
+          <div><span>Volumen mensual</span><b id="volumen">$600,000</b></div>
+          <div><span>Proyección anual del 3%</span><b id="anual3">$216,000</b></div>
+        </div>
+      </div>
+      <p class="formula" id="calc1-formula">Fórmula: <code>ticket promedio × servicios al mes × 3%</code>. Con el ticket de referencia de $2,000, cada servicio completado aporta $60.</p>
+    </article>
+
+    <!-- Calc 2: Hoteles -->
+    <article class="glass calc" id="calculadora-hoteles" aria-labelledby="calc2-title">
+      <h3 id="calc2-title">Calculadora 2 · Incorporación por hoteles</h3>
+      <p class="sub">Ingresa cuántos hoteles se incorporan y cuántos conductores tiene cada uno en promedio.</p>
+
+      <div class="field">
+        <label for="hoteles">Número de hoteles <output id="hotelesOut">10 hoteles</output></label>
+        <input type="number" id="hoteles" inputmode="numeric" min="0" step="1" value="10">
+        <input type="range" id="hotelesRange" min="1" max="50" step="1" value="10" aria-label="Ajustar número de hoteles con control deslizante">
+        <div class="chips" role="group" aria-label="Ejemplos rápidos de hoteles">
+          <button type="button" class="chip" data-hoteles="5">5 hoteles</button>
+          <button type="button" class="chip active" data-hoteles="10">10 hoteles</button>
+          <button type="button" class="chip" data-hoteles="20">20 hoteles</button>
+          <button type="button" class="chip" data-hoteles="50">50 hoteles</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="conductores">Conductores por hotel <output id="conductoresOut">100 conductores</output></label>
+        <input type="number" id="conductores" inputmode="numeric" min="50" max="120" step="1" value="100">
+        <input type="range" id="conductoresRange" min="50" max="120" step="1" value="100" aria-label="Ajustar conductores por hotel con control deslizante">
+        <div class="chips" role="group" aria-label="Tamaños de referencia por hotel">
+          <button type="button" class="chip" data-conductores="50">50</button>
+          <button type="button" class="chip" data-conductores="70">70</button>
+          <button type="button" class="chip active" data-conductores="100">100</button>
+          <button type="button" class="chip" data-conductores="120">120</button>
+        </div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="label">Total de incorporación · Pago único</div>
+        <div class="big" id="totalIncorp">$90,000</div>
+        <div class="detail" id="totalIncorpDetail">10 hoteles × $9,000 por hotel = <strong>$90,000 en total</strong>, pagado una sola vez.</div>
+        <div class="breakdown">
+          <div><span>Costo por conductor</span><b id="costoConductor">$90.00</b></div>
+          <div><span>Conductores incorporados</span><b id="totalConductores">1,000</b></div>
+          <div><span>Por hotel</span><b>$9,000</b></div>
+        </div>
+      </div>
+      <p class="formula">Fórmulas: <code>hoteles × $9,000</code> para el total y <code>$9,000 ÷ conductores por hotel</code> para el costo por conductor. El rango del modelo es de 50 a 120 conductores por hotel.</p>
+    </article>
+  </div>
+
+  <!-- Costo por conductor -->
+  <div class="section-head" id="costo-conductor">
+    <div>
+      <h2>Costo por conductor: baja entre más conductores</h2>
+      <p>Como el pago es por hotel y no por persona, el costo por conductor se reparte. Estos son los valores exactos del modelo.</p>
+    </div>
+  </div>
+  <section class="glass table-card" aria-label="Tabla de costo por conductor">
+    <div class="rowline cols-3 head"><span>Conductores en el hotel</span><span>Cálculo</span><span style="text-align:right">Costo por conductor</span></div>
+    <div class="rowline cols-3"><strong>50 conductores</strong><span class="muted">$9,000 ÷ 50</span><span class="money">$180.00</span></div>
+    <div class="rowline cols-3"><strong>70 conductores</strong><span class="muted">$9,000 ÷ 70</span><span class="money">$128.57</span></div>
+    <div class="rowline cols-3 highlight-row"><strong>100 conductores</strong><span class="muted">$9,000 ÷ 100</span><span class="money">$90.00</span></div>
+    <div class="rowline cols-3"><strong>120 conductores</strong><span class="muted">$9,000 ÷ 120</span><span class="money">$75.00</span></div>
+  </section>
+  <p class="note" style="margin-top:10px; padding:0 4px">Lectura rápida: un hotel con 120 conductores paga lo mismo que uno con 50 — $9,000 — pero su costo por conductor es $75 en lugar de $180.</p>
+
+  <!-- Ejemplos 3% -->
+  <div class="section-head">
+    <div>
+      <h2>El 3% en ejemplos concretos</h2>
+      <p>Con el ticket promedio de referencia de $2,000 MXN. Cada servicio completado aporta $60 a la plataforma.</p>
+    </div>
+  </div>
+  <section class="glass table-card" aria-label="Ejemplos del ingreso del 3 por ciento">
+    <div class="rowline cols-3 head"><span>Servicios completados</span><span>Volumen (× $2,000)</span><span style="text-align:right">Ingreso del 3%</span></div>
+    <div class="rowline cols-3"><strong>1 servicio</strong><span class="muted">$2,000</span><span class="money">$60</span></div>
+    <div class="rowline cols-3"><strong>100 al mes</strong><span class="muted">$200,000</span><span class="money">$6,000 / mes</span></div>
+    <div class="rowline cols-3 highlight-row"><strong>300 al mes</strong><span class="muted">$600,000</span><span class="money">$18,000 / mes</span></div>
+    <div class="rowline cols-3"><strong>500 al mes</strong><span class="muted">$1,000,000</span><span class="money">$30,000 / mes</span></div>
+    <div class="rowline cols-3"><strong>1,000 al mes</strong><span class="muted">$2,000,000</span><span class="money">$60,000 / mes</span></div>
+  </section>
+
+  <!-- Escala -->
+  <div class="section-head" id="escala">
+    <div>
+      <h2>Escala por hoteles · Solo incorporación</h2>
+      <p>Este bloque es únicamente el pago único de incorporación. El ingreso del 3% se suma aparte, mes con mes, según los servicios completados de cada hotel.</p>
+    </div>
+  </div>
+  <section class="glass" aria-label="Escala de incorporación por número de hoteles">
+    <div class="bars" id="bars">
+      <div class="bar-row"><span>5 hoteles</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><strong>$45,000</strong></div>
+      <div class="bar-row"><span>10 hoteles</span><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><strong>$90,000</strong></div>
+      <div class="bar-row"><span>20 hoteles</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><strong>$180,000</strong></div>
+      <div class="bar-row"><span>50 hoteles</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><strong>$450,000</strong></div>
+    </div>
+    <div style="padding:0 20px 20px">
+      <p class="note" style="margin:0">Cada barra es proporcional al total de incorporación: hoteles × $9,000. Prueba la calculadora 2 con 5, 10, 20 o 50 hoteles y verás los mismos totales.</p>
+    </div>
+  </section>
+
+  <!-- Resumen combinado -->
+  <div class="section-head">
+    <div>
+      <h2>Resumen con tus números</h2>
+      <p>Este resumen se alimenta de las dos calculadoras de arriba. Cambia cualquier valor y se actualiza aquí también.</p>
+    </div>
+  </div>
+  <section class="glass" style="padding:22px 24px" aria-live="polite">
+    <p style="margin:0; font-size:16.5px; line-height:1.75" id="resumenTexto">Con <strong>10 hoteles</strong> incorporados, la plataforma recibe <strong>$90,000 una sola vez</strong> por incorporación. Si cada hotel completa <strong>300 servicios al mes</strong> con ticket promedio de <strong>$2,000</strong>, el 3% por hotel es <strong>$18,000 al mes</strong> y, sumando los 10 hoteles, <strong>$180,000 al mes</strong> de ingreso recurrente por servicios completados.</p>
+    <div class="breakdown" style="margin-top:16px">
+      <div><span>Incorporación total · Una vez</span><b id="resIncorp">$90,000</b></div>
+      <div><span>3% mensual · Todos los hoteles</span><b id="resMensual">$180,000</b></div>
+      <div><span>Primer año estimado*</span><b id="resAnio">$2,250,000</b></div>
+    </div>
+    <p class="note" style="margin:12px 0 0">* Primer año estimado = incorporación única + 12 meses del 3% con los valores actuales de las calculadoras. Es una proyección aritmética de esta demo, no una garantía: depende de que los servicios realmente se completen.</p>
+  </section>
+
+  <footer>
+    <span><strong style="color:var(--ink)">Demo del modelo económico</strong> · Plataforma digital de transporte hotelero · Hotel de referencia: Camino Real Polanco</span>
+    <span>Modelo: $9,000 MXN por hotel (una vez) + 3% por servicio completado · Sin mensualidad fija · Sin licencia por conductor</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var fmt0 = new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0});
+  var fmt2 = new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',minimumFractionDigits:2,maximumFractionDigits:2});
+  var num = new Intl.NumberFormat('es-MX',{maximumFractionDigits:0});
+  function $(id){ return document.getElementById(id); }
+  function clamp(v,min,max){ v = isFinite(v)? v : min; return Math.min(max, Math.max(min, v)); }
+  function parseVal(el, fallback){ var v = parseFloat(String(el.value).replace(/[^0-9.\-]/g,'')); return isFinite(v)? v : fallback; }
+
+  var ticketEl=$('ticket'), ticketRange=$('ticketRange'), serviciosEl=$('servicios'), serviciosRange=$('serviciosRange');
+  var hotelesEl=$('hoteles'), hotelesRange=$('hotelesRange'), condEl=$('conductores'), condRange=$('conductoresRange');
+
+  function setActiveChips(attr, value){
+    document.querySelectorAll('[data-'+attr+']').forEach(function(b){
+      b.classList.toggle('active', parseFloat(b.getAttribute('data-'+attr))===value);
+    });
+  }
+
+  function update(){
+    var ticket = Math.max(0, parseVal(ticketEl, 2000));
+    var servicios = Math.max(0, Math.round(parseVal(serviciosEl, 300)));
+    var hoteles = Math.max(0, Math.round(parseVal(hotelesEl, 10)));
+    var conductores = clamp(Math.round(parseVal(condEl, 100)), 50, 120);
+
+    // Calc 1
+    var porServicio = ticket * 0.03;
+    var volumen = ticket * servicios;
+    var ingreso = volumen * 0.03;
+    $('ticketOut').textContent = fmt0.format(ticket);
+    $('serviciosOut').textContent = num.format(servicios) + (servicios===1?' servicio':' servicios');
+    $('ingreso3').textContent = fmt0.format(ingreso);
+    $('ingreso3Detail').innerHTML = num.format(servicios) + ' servicios × ' + fmt0.format(ticket) + ' = ' + fmt0.format(volumen) + ' de volumen. El 3% de ' + fmt0.format(volumen) + ' es <strong>' + fmt0.format(ingreso) + ' al mes</strong>.';
+    $('porServicio').textContent = fmt0.format(porServicio);
+    $('volumen').textContent = fmt0.format(volumen);
+    $('anual3').textContent = fmt0.format(ingreso*12);
+
+    // Calc 2
+    var total = hoteles * 9000;
+    var costo = conductores>0 ? 9000/conductores : 0;
+    var totalCond = hoteles * conductores;
+    $('hotelesOut').textContent = num.format(hoteles) + (hoteles===1?' hotel':' hoteles');
+    $('conductoresOut').textContent = num.format(conductores) + ' conductores';
+    $('totalIncorp').textContent = fmt0.format(total);
+    $('totalIncorpDetail').innerHTML = num.format(hoteles) + (hoteles===1?' hotel':' hoteles') + ' × $9,000 por hotel = <strong>' + fmt0.format(total) + ' en total</strong>, pagado una sola vez.';
+    $('costoConductor').textContent = fmt2.format(costo);
+    $('totalConductores').textContent = num.format(totalCond);
+
+    // Resumen
+    var mensualTodos = ingreso * hoteles;
+    var primerAnio = total + mensualTodos*12;
+    $('resumenTexto').innerHTML = 'Con <strong>' + num.format(hoteles) + (hoteles===1?' hotel':' hoteles') + '</strong> incorporados, la plataforma recibe <strong>' + fmt0.format(total) + ' una sola vez</strong> por incorporación. Si cada hotel completa <strong>' + num.format(servicios) + ' servicios al mes</strong> con ticket promedio de <strong>' + fmt0.format(ticket) + '</strong>, el 3% por hotel es <strong>' + fmt0.format(ingreso) + ' al mes</strong> y, sumando los ' + num.format(hoteles) + (hoteles===1?' hotel':' hoteles') + ', <strong>' + fmt0.format(mensualTodos) + ' al mes</strong> de ingreso recurrente por servicios completados.';
+    $('resIncorp').textContent = fmt0.format(total);
+    $('resMensual').textContent = fmt0.format(mensualTodos);
+    $('resAnio').textContent = fmt0.format(primerAnio);
+
+    setActiveChips('servicios', servicios);
+    setActiveChips('hoteles', hoteles);
+    setActiveChips('conductores', conductores);
+  }
+
+  function syncFrom(source, target, range){
+    target.value = source.value;
+    if(range) range.value = source.value;
+    update();
+  }
+  ticketEl.addEventListener('input', function(){ ticketRange.value = clamp(parseVal(ticketEl,0),500,5000); update(); });
+  ticketRange.addEventListener('input', function(){ ticketEl.value = ticketRange.value; update(); });
+  serviciosEl.addEventListener('input', function(){ serviciosRange.value = clamp(parseVal(serviciosEl,0),0,1000); update(); });
+  serviciosRange.addEventListener('input', function(){ serviciosEl.value = serviciosRange.value; update(); });
+  hotelesEl.addEventListener('input', function(){ hotelesRange.value = clamp(parseVal(hotelesEl,1),1,50); update(); });
+  hotelesRange.addEventListener('input', function(){ hotelesEl.value = hotelesRange.value; update(); });
+  condEl.addEventListener('input', function(){ var v=clamp(Math.round(parseVal(condEl,100)),50,120); condRange.value=v; update(); });
+  condEl.addEventListener('change', function(){ var v=clamp(Math.round(parseVal(condEl,100)),50,120); condEl.value=v; condRange.value=v; update(); });
+  condRange.addEventListener('input', function(){ condEl.value = condRange.value; update(); });
+
+  document.querySelectorAll('[data-servicios]').forEach(function(b){
+    b.addEventListener('click', function(){ var v=b.getAttribute('data-servicios'); serviciosEl.value=v; serviciosRange.value=v; update(); document.getElementById('calculadora-3').scrollIntoView({behavior:'smooth', block:'nearest'}); });
+  });
+  document.querySelectorAll('[data-hoteles]').forEach(function(b){
+    b.addEventListener('click', function(){ var v=b.getAttribute('data-hoteles'); hotelesEl.value=v; hotelesRange.value=v; update(); });
+  });
+  document.querySelectorAll('[data-conductores]').forEach(function(b){
+    b.addEventListener('click', function(){ var v=b.getAttribute('data-conductores'); condEl.value=v; condRange.value=v; update(); });
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
